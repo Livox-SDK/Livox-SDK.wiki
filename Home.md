@@ -34,4 +34,4 @@ cmake ..
 make
 sudo make install
 ```
-As the PKG_CONFIG_PATH will only take effect on the current terminal, next time please re-add it when you build project in another terminal.
+As the PKG_CONFIG_PATH will only take effect on the current terminal, next time please re-add it when you build project in another terminal or you can add it into your environment variables.
