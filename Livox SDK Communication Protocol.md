@@ -3,6 +3,7 @@
 | **Document Release History** |             |                                                              |
 | ---------------------------- | ----------- | ------------------------------------------------------------ |
 | **Date**                     | **Release** | **Change Description**                                       |
+| 2019/5/17                    | v1.0.5      | Fix partial description errors                               |
 | 2019/4/18                    | v1.0.4      | 1. Update motor status code (v03.05.00.00+) <br>2. Add query Hub slot power status command (v08.05.00.00+) |
 | 2019/4/17                    | v1.0.3      | Update Hub read LiDAR extrinsic parameters description       |
 | 2019/3/25                    | v1.0.2      | Update 3.2 Time Stamp description                            |
@@ -347,18 +348,18 @@ response
 |      | cmd_id      | 1             | uint8_t   | Command ID: 0x03         |
 |      | ret_code    | 2             | uint8_t   | Return Code: <br>0x00: Success <br>0x01: Fail |
 |      | work_state  | 3             | uint8_t   | LiDAR State: <br>0x00: Initializing <br>0x01: Normal <br>0x02: Power-Saving <br>0x03: Standby <br>0x04: Error <br>Hub State: <br>0x00: Initializing <br>0x01: Normal <br>0x04: Error |
-|      | feature_msg | 4             | uint8_t   | LiDAR Feature Message:<br> Bit0: Rain/Fog Suppression Switch <br>0x00: Turn Off 0x01: Turn On <br>Bit1 ~ Bit7: Reserved <br>**Hub is Reserved**                     |
+|      | feature_msg | 4             | uint8_t   | LiDAR Feature Message:<br> Bit0: Rain/Fog Suppression Switch <br>0x00: Turn Off <br>0x01: Turn On <br>Bit1 ~ Bit7: Reserved <br>**Hub is Reserved**               |
 |      | ack_msg     | 5             | uint32_t  | ACK Message:<br> Related to ‘work_state’:<br> work_state is 0x00: Initialization Progress <br>work_state is other: Status Code                               |
 
 ### 0x04 Start/Stop Sampling
 
 request
 
-| CMD  | Name        | Offset (byte) | Data Type | Description                              |
-|------|-------------|---------------|-----------|------------------------------------------|
-| data | cmd_set     | 0             | uint8_t   | General Command: 0x00                    |
-|      | cmd_id      | 1             | uint8_t   | Command ID: 0x04                         |
-|      | sample_ctrl | 2             | uint8_t   | 0x00: Start Sampling <br>0x01: Stop Sampling |
+| CMD  | Name        | Offset (byte) | Data Type | Description                                  |
+| ---- | ----------- | ------------- | --------- | -------------------------------------------- |
+| data | cmd_set     | 0             | uint8_t   | General Command: 0x00                        |
+|      | cmd_id      | 1             | uint8_t   | Command ID: 0x04                             |
+|      | sample_ctrl | 2             | uint8_t   | 0x00: Stop Sampling <br>0x01: Start Sampling |
 
 response
 
@@ -603,12 +604,12 @@ In ‘return_list’, each return information has the following format:
 
 request
 
-| CMD  | Name       | Offset (byte) | Data Type | Description                                               |
-|------|------------|---------------|-----------|-----------------------------------------------------------|
-| data | cmd_set    | 0             | uint8_t   | Hub Command: 0x02                                         |
-|      | cmd_id     | 1             | uint8_t   | Command ID: 0x02                                          |
-|      | slot_id    | 2             | uint8_t   | Slot id of Hub Range: 1 ~ 9                              |
-|      | power_ctrl | 3             | uint8_t   | Power Control (Default 0x00) <br>0x00: Turn Off <br>0x01: Turn On |
+| CMD  | Name       | Offset (byte) | Data Type | Description                                         |
+| ---- | ---------- | ------------- | --------- | --------------------------------------------------- |
+| data | cmd_set    | 0             | uint8_t   | Hub Command: 0x02                                   |
+|      | cmd_id     | 1             | uint8_t   | Command ID: 0x02                                    |
+|      | slot_id    | 2             | uint8_t   | Slot id of Hub Range: 1 ~ 9                         |
+|      | power_ctrl | 3             | uint8_t   | Power Control: <br>0x00: Turn Off <br>0x01: Turn On |
 
 response
 
@@ -643,20 +644,20 @@ In ‘param_list’, each LiDAR parameter configuration has the following format
 
 response
 
-| ACK  | Name        | Offset (byte) | Data Type | Description                             |
-|------|-------------|---------------|-----------|-----------------------------------------|
-| data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                       |
-|      | cmd_id      | 1             | uint8_t   | Command ID: 0x03                        |
-|      | ret_code    | 2             | uint8_t   | Return Code: 0x00: Success 0x01: Fail   |
-|      | count       | 3             | uint8_t   | Number of LiDAR to Write Range: 1 ~ 27  |
-|      | return_list | 4             | --        | Return Information List                 |
+| ACK  | Name        | Offset (byte) | Data Type | Description                                   |
+| ---- | ----------- | ------------- | --------- | --------------------------------------------- |
+| data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                             |
+|      | cmd_id      | 1             | uint8_t   | Command ID: 0x03                              |
+|      | ret_code    | 2             | uint8_t   | Return Code: <br>0x00: Success <br>0x01: Fail |
+|      | count       | 3             | uint8_t   | Number of LiDAR to Write Range: 1 ~ 27        |
+|      | return_list | 4             | --        | Return Information List                       |
 
 In ‘return_list’, each return information has the following format:
 
-| Field          | Offset (byte) | Data Type   | Description                                 |
-|----------------|---------------|-------------|---------------------------------------------|
-| ret_code       | 0             | uint8_t     | LiDAR Return Code:<br> 0x00: Success <br>0x01: Fail |
-| broadcast_code | 1             | uint8_t[16] | LiDAR Broadcast Code                        |
+| Field          | Offset (byte) | Data Type   | Description                                        |
+| -------------- | ------------- | ----------- | -------------------------------------------------- |
+| ret_code       | 0             | uint8_t     | LiDAR Return Code:<br>0x00: Success <br>0x01: Fail |
+| broadcast_code | 1             | uint8_t[16] | LiDAR Broadcast Code                               |
 
 ### 0x04 Read LiDAR Extrinsic Parameters 
 
