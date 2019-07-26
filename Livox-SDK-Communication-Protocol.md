@@ -1,12 +1,15 @@
-**Livox SDK Communication Protocol**
+﻿**Livox SDK Communication Protocol**
 
-| **Document Release History** |             |                                   |
-| ---------------------------- | ----------- | --------------------------------- |
-| **Date**                     | **Release** | **Change Description**            |
-| 2019/4/17                    | v1.0.3      | Update Hub read LiDAR extrinsic parameters description | 
-| 2019/3/25                    | v1.0.2      | Update 3.2 Time Stamp description |
-| 2019/2/25                    | v1.0.1      | Update 3.2 Time Stamp description |
-| 2019/1/16                    | v1.0.0      | Initial release                   |
+| **Document Release History** |             |                                                              |
+| ---------------------------- | ----------- | ------------------------------------------------------------ |
+| **Date**                     | **Release** | **Change Description**                                       |
+| 2019/7/08                    | v1.0.6      | 1. Fix crc32 bits error <br>2. Add system status code description                                          |
+| 2019/5/17                    | v1.0.5      | Fix partial description errors                               |
+| 2019/4/18                    | v1.0.4      | 1. Update motor status code (v03.05.00.00+) <br>2. Add query Hub slot power status command (v08.05.00.00+) |
+| 2019/4/17                    | v1.0.3      | Update Hub read LiDAR extrinsic parameters description       |
+| 2019/3/25                    | v1.0.2      | Update 3.2 Time Stamp description                            |
+| 2019/2/25                    | v1.0.1      | Update 3.2 Time Stamp description                            |
+| 2019/1/16                    | v1.0.0      | Initial release                                              |
 
 
 # 1 Summary
@@ -50,7 +53,7 @@ follows:
 | seq_num  | 5            | 2           | Frame Sequence Number                       |
 | crc_16   | 7            | 2           | Frame Header Checksum                       |
 | data     | 9            | n           | Payload Data                                |
-| crc_32   | 9+n          | 2           | Whole Frame Checksum                        |
+| crc_32   | 9+n          | 4           | Whole Frame Checksum                        |
 
 Command type description:
 > - **CMD (request)**: Actively send data request - need to return a corresponding ACK;
@@ -85,7 +88,7 @@ There are three kinds of CMD sets:
 > - **Hub Command Set**: Only Livox Hub supports Hub Command Set.
 
 | CMD Set                  | CMD ID | Function                                            |
-|--------------------------|--------|-----------------------------------------------------|
+| ------------------------ | ------ | --------------------------------------------------- |
 | 0x00 General Command Set | 0x00   | Broadcast Message                                   |
 |                          | 0x01   | Handshake                                           |
 |                          | 0x02   | Query Device Information                            |
@@ -108,6 +111,7 @@ There are three kinds of CMD sets:
 |                          | 0x05   | Query LiDAR Device Status                           |
 |                          | 0x06   | Turn On/Off Hub Calculation of Extrinsic Parameters |
 |                          | 0x07   | Turn On/Off LiDAR Rain/Fog Suppression              |
+|                          | 0x08   | Query Hub Slot Power Status                         |
 
 ## 2.3 SDK Connection
 
@@ -243,7 +247,7 @@ Spherical coordinate format:
 | reflectivity | 8             | uin8_t    | Reflectivity                              |
 
 ## 3.4 Status Code
-### 3.4.1 LiDARStatus Code
+### 3.4.1 LiDAR Status Code
 
 LiDAR status_code consists of 32 bits, which has the following meanings:
 
@@ -251,13 +255,13 @@ LiDAR status_code consists of 32 bits, which has the following meanings:
 |----------|-----------------|----------------------------------------------------------|
 | Bit0:1   | temp_status     | 0: Temperature in Normal State <br>1: High or Low <br>2: Extremely High or Extremely Low                                                                                                                                                                                                                                                                                                                                         |
 | Bit2:3   | volt_status     | Voltage Status of Internal Module<br> 0: Voltage in Normal State <br>1: High <br>2: Extremely High                                                                                                                                                                                                                                                                                                                                   |
-| Bit4:5   | motor_status    | 0: Motor in Normal State <br>1: Motor in Abnormal State, Unable to Work                                                                                                                                                                                                                                                                                                                                                      |
+| Bit4:5   | motor_status    | 0: Motor in Normal State <br>1: Motor in Warning State <br>2: Motor in Error State, Unable to Work                                                                                                                                                                                                                                                                                                                                                      |
 | Bit6:7   | dirty_warn      | 0: Not Dirty or Blocked <br>1: Dirty or Blocked                                                                                                                                                                                                                                                                                                                                                                              |
 | Bit8     | firmware_status | 0: Firmware is OK <br>1: Firmware is Abnormal, Need to be Upgraded                                                                                                                                                                                                                                                                                                                                                           |
 | Bit9     | pps_status      | 0: No PPS Signal <br>1: PPS Signal is OK                                                                                                                                                                                                                                                                                                                                                                                     |
 | Bit10    | device_status   | 0: Normal <br>1: Warning for Approaching the End of Service Life                                                                                                                                                                                                                                                                                                                                                             |
 | Bit11:29 | RSVD            |                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Bit30:31 | system_status   | 0: Normal <br>1: Warning <br>Any of the following situations will trigger warning:<br> Temperature becomes High or Low;<br> Voltage becomes High;<br> Optical system is Dirty or Blocked; <br>2: Error<br> Causes the LiDAR to Shut Down and Enter the Error State<br> Any of the following situations will trigger error:<br> Temperature becomes Extremely High or Extremely Low;<br> Voltage becomes Extremely High;<br> Motor is Abnormal;<br> Firmware is Abnormal; |
+| Bit30:31 | system_status   | 0: Normal <br>1: Warning <br>Any of the following situations will trigger warning: <br>  1.1 'temp_status' is 1;<br>  1.2 'volt_status' is 1;<br>  1.3 'motor_status' is 1;<br>  1.4 'dirty_warn' is 1;<br>  1.5 'device_status' is 1;<br>2: Error <br>Causes the LiDAR to Shut Down and Enter the Error State. <br>Any of the following situations will trigger error: <br>  2.1 'temp_status' is 2;<br>  2.2 'volt_status' is 2;<br>  2.3 'motor_status' is 2;<br>  2.4 'firmware_status' is 1; |
 
 ### 3.4.2 Hub Status Code
 
@@ -271,7 +275,7 @@ Hub Status Code consists of 32 bits, which has the following meanings:
 | Bit5     | LiDAR_link_status | 0: LiDAR Connection is Normal <br>1: LiDAR Connection is Abnormal                                                                                                                                                                                                                |
 | Bit6     | firmware_status   | 0: LiDAR Firmware is OK <br>1: LiDAR Firmware is Abnormal, Need to be Upgraded                                                                                                                                                                                                   |
 | Bit7:29  | RSVD              |                                                                                                                                                                                                                                                                              |
-| Bit30:31 | system_status     | 0: Normal <br>1: Warning <br>Any of the following situations will trigger warning:<br> Temperature becomes High or Low; <br>2: Error<br> Any of the following situations will trigger error: <br>Temperature becomes Extremely High or Extremely Low; <br>LiDAR State is Abnormal; <br>Firmware is Abnormal; |
+| Bit30:31 | system_status     | 0: Normal <br>1: Warning <br>Any of the following situations will trigger warning:<br>  1.1 'temp_status' is 1;<br>2: Error <br>Any of the following situations will trigger error: <br>  2.1 'temp_status' is 2;<br>  2.2 'LiDAR_status' is 1;<br>  2.3 'firmware_status' is 1; |
 
 # 4 Control Command Detail
 ## 4.1 General CMD Set
@@ -345,18 +349,18 @@ response
 |      | cmd_id      | 1             | uint8_t   | Command ID: 0x03         |
 |      | ret_code    | 2             | uint8_t   | Return Code: <br>0x00: Success <br>0x01: Fail |
 |      | work_state  | 3             | uint8_t   | LiDAR State: <br>0x00: Initializing <br>0x01: Normal <br>0x02: Power-Saving <br>0x03: Standby <br>0x04: Error <br>Hub State: <br>0x00: Initializing <br>0x01: Normal <br>0x04: Error |
-|      | feature_msg | 4             | uint8_t   | LiDAR Feature Message:<br> Bit0: Rain/Fog Suppression Switch <br>0x00: Turn Off 0x01: Turn On <br>Bit1 ~ Bit7: Reserved <br>**Hub is Reserved**                     |
+|      | feature_msg | 4             | uint8_t   | LiDAR Feature Message:<br> Bit0: Rain/Fog Suppression Switch <br>0x00: Turn Off <br>0x01: Turn On <br>Bit1 ~ Bit7: Reserved <br>**Hub is Reserved**               |
 |      | ack_msg     | 5             | uint32_t  | ACK Message:<br> Related to ‘work_state’:<br> work_state is 0x00: Initialization Progress <br>work_state is other: Status Code                               |
 
 ### 0x04 Start/Stop Sampling
 
 request
 
-| CMD  | Name        | Offset (byte) | Data Type | Description                              |
-|------|-------------|---------------|-----------|------------------------------------------|
-| data | cmd_set     | 0             | uint8_t   | General Command: 0x00                    |
-|      | cmd_id      | 1             | uint8_t   | Command ID: 0x04                         |
-|      | sample_ctrl | 2             | uint8_t   | 0x00: Start Sampling <br>0x01: Stop Sampling |
+| CMD  | Name        | Offset (byte) | Data Type | Description                                  |
+| ---- | ----------- | ------------- | --------- | -------------------------------------------- |
+| data | cmd_set     | 0             | uint8_t   | General Command: 0x00                        |
+|      | cmd_id      | 1             | uint8_t   | Command ID: 0x04                             |
+|      | sample_ctrl | 2             | uint8_t   | 0x00: Stop Sampling <br>0x01: Start Sampling |
 
 response
 
@@ -450,7 +454,7 @@ response
 |      | cmd_id   | 1             | uint8_t    | Command ID: 0x09       |
 |      | ret_code | 2             | uint8_t    | Return Code: <br>0x00: Success <br>0x01: Fail |
 |      | ip_mode  | 3             | uint8_t    | 0x00: Dynamic IP <br>0x01: Static IP |
-|      | ip_addr  | 4             | uint8_t[4] | Device IPV4 Address<br> Example: AA.BB.CC.DD<br> user_ip[0] = AA<br> user_ip[1] = BB<br> user_ip[2] = CC<br> user_ip[3] = DD |
+|      | ip_addr  | 4             | uint8_t[4] | Device IPV4 Address<br>Example: AA.BB.CC.DD<br>user_ip[0] = AA<br>user_ip[1] = BB<br>user_ip[2] = CC<br>user_ip[3] = DD |
 
 ## 4.2 LiDAR CMD Set
 
@@ -458,11 +462,11 @@ response
 
 request
 
-| CMD  | Name       | Offset (byte) | Data Type | Description         |
-|------|------------|---------------|-----------|---------------------|
-| data | cmd_set    | 0             | uint8_t   | LiDAR Command: 0x01 |
-|      | cmd_id     | 1             | uint8_t   | Command ID: 0x00    |
-|      | LiDAR_mode | 2             | uint8_t   | LiDAR Mode:<br> User can configure as follow:<br> 0x01: Normal Mode <br>0x02: Power-Saving Mode <br>0x03: Standby Mode |
+| CMD  | Name       | Offset (byte) | Data Type | Description                                                  |
+| ---- | ---------- | ------------- | --------- | ------------------------------------------------------------ |
+| data | cmd_set    | 0             | uint8_t   | LiDAR Command: 0x01                                          |
+|      | cmd_id     | 1             | uint8_t   | Command ID: 0x00                                             |
+|      | LiDAR_mode | 2             | uint8_t   | LiDAR Mode:<br>User can configure as follow:<br>0x01: Normal Mode <br>0x02: Power-Saving Mode <br>0x03: Standby Mode |
 
 response
 
@@ -519,11 +523,11 @@ response
 ### 0x03 Turn On/Off Rain/Fog Suppression
 request
 
-| CMD  | Name    | Offset (byte) | Data Type | Description                                                    |
-|------|---------|---------------|-----------|----------------------------------------------------------------|
-| data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01                                            |
-|      | cmd_id  | 1             | uint8_t   | Command ID: 0x03                                               |
-|      | state   | 2             | uint8_t   | Turn On/Off Rain/Fog Suppression:<br> 0x00: Turn Off <br>0x01: Turn On |
+| CMD  | Name    | Offset (byte) | Data Type | Description                                                  |
+| ---- | ------- | ------------- | --------- | ------------------------------------------------------------ |
+| data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01                                          |
+|      | cmd_id  | 1             | uint8_t   | Command ID: 0x03                                             |
+|      | state   | 2             | uint8_t   | Turn On/Off Rain/Fog Suppression:<br>0x00: Turn Off <br>0x01: Turn On |
 
 response
 
@@ -554,13 +558,13 @@ response
 
 In ‘info_list’, each LiDAR device information has the following format:
 
-| Field          | Offset (byte) | Data Type   | Description                                         |
-|----------------|---------------|-------------|-----------------------------------------------------|
-| broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code                                |
-| dev_type       | 16            | uint8_t     | Device Type:<br> 1: Mid-40 <br>2: Tele-15 <br>3: Horizon        |
+| Field          | Offset (byte) | Data Type   | Description                                                  |
+| -------------- | ------------- | ----------- | ------------------------------------------------------------ |
+| broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code                                         |
+| dev_type       | 16            | uint8_t     | Device Type:<br> 1: Mid-40 <br>2: Tele-15 <br>3: Horizon     |
 | version        | 17            | uint8_t[4]  | LiDAR Firmware Version <br>Example: AA.BB.CC.DD <br>version[0] = AA <br>version[1] = BB <br>version[2] = CC <br>version[3] = DD |
-| slot_id        | 21            | uin8_t      | Slot Used to Install LiDAR                           |
-| LiDAR_id       | 22            | uint8_t     | LiDAR ID:<br> 1: Mid-100 Left / Mid-40 / Tele-15 / Horizon <br>2: Mid-100 Middle <br>3: Mid-100 Right                   |
+| slot_id        | 21            | uin8_t      | Slot Used to Install LiDAR                                   |
+| LiDAR_id       | 22            | uint8_t     | LiDAR ID:<br>1: Mid-100 Left / Mid-40 / Tele-15 / Horizon <br>2: Mid-100 Middle <br>3: Mid-100 Right |
 
 ### 0x01 Set LiDAR Mode
 
@@ -575,10 +579,10 @@ request
 
 In ‘config_list’, each LiDAR mode configuration has the following format:
 
-| Field          | Offset (byte) | Data Type   | Description                        |
-|----------------|---------------|-------------|------------------------------------|
-| broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code               |
-| LiDAR_mode     | 16            | uint8_t     | LiDAR Mode: <br>User can configure as follows:<br> 0x01: Normal Mode <br>0x02: Power-Saving Mode <br>0x03: Standby Mode |
+| Field          | Offset (byte) | Data Type   | Description                                                  |
+| -------------- | ------------- | ----------- | ------------------------------------------------------------ |
+| broadcast_code | 0             | uint8_t[16] | LiDAR Broadcast Code                                         |
+| LiDAR_mode     | 16            | uint8_t     | LiDAR Mode: <br>User can configure as follows:<br>0x01: Normal Mode <br>0x02: Power-Saving Mode <br>0x03: Standby Mode |
 
 response
 
@@ -601,12 +605,12 @@ In ‘return_list’, each return information has the following format:
 
 request
 
-| CMD  | Name       | Offset (byte) | Data Type | Description                                               |
-|------|------------|---------------|-----------|-----------------------------------------------------------|
-| data | cmd_set    | 0             | uint8_t   | Hub Command: 0x02                                         |
-|      | cmd_id     | 1             | uint8_t   | Command ID: 0x02                                          |
-|      | slot_id    | 2             | uint8_t   | Slot id of Hub Range: 1 ~ 9                              |
-|      | power_ctrl | 3             | uint8_t   | Power Control (Default 0x00) <br>0x00: Turn Off <br>0x01: Turn On |
+| CMD  | Name       | Offset (byte) | Data Type | Description                                         |
+| ---- | ---------- | ------------- | --------- | --------------------------------------------------- |
+| data | cmd_set    | 0             | uint8_t   | Hub Command: 0x02                                   |
+|      | cmd_id     | 1             | uint8_t   | Command ID: 0x02                                    |
+|      | slot_id    | 2             | uint8_t   | Slot id of Hub Range: 1 ~ 9                         |
+|      | power_ctrl | 3             | uint8_t   | Power Control: <br>0x00: Turn Off <br>0x01: Turn On |
 
 response
 
@@ -641,20 +645,20 @@ In ‘param_list’, each LiDAR parameter configuration has the following format
 
 response
 
-| ACK  | Name        | Offset (byte) | Data Type | Description                             |
-|------|-------------|---------------|-----------|-----------------------------------------|
-| data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                       |
-|      | cmd_id      | 1             | uint8_t   | Command ID: 0x03                        |
-|      | ret_code    | 2             | uint8_t   | Return Code: 0x00: Success 0x01: Fail   |
-|      | count       | 3             | uint8_t   | Number of LiDAR to Write Range: 1 ~ 27  |
-|      | return_list | 4             | --        | Return Information List                 |
+| ACK  | Name        | Offset (byte) | Data Type | Description                                   |
+| ---- | ----------- | ------------- | --------- | --------------------------------------------- |
+| data | cmd_set     | 0             | uint8_t   | Hub Command: 0x02                             |
+|      | cmd_id      | 1             | uint8_t   | Command ID: 0x03                              |
+|      | ret_code    | 2             | uint8_t   | Return Code: <br>0x00: Success <br>0x01: Fail |
+|      | count       | 3             | uint8_t   | Number of LiDAR to Write Range: 1 ~ 27        |
+|      | return_list | 4             | --        | Return Information List                       |
 
 In ‘return_list’, each return information has the following format:
 
-| Field          | Offset (byte) | Data Type   | Description                                 |
-|----------------|---------------|-------------|---------------------------------------------|
-| ret_code       | 0             | uint8_t     | LiDAR Return Code:<br> 0x00: Success <br>0x01: Fail |
-| broadcast_code | 1             | uint8_t[16] | LiDAR Broadcast Code                        |
+| Field          | Offset (byte) | Data Type   | Description                                        |
+| -------------- | ------------- | ----------- | -------------------------------------------------- |
+| ret_code       | 0             | uint8_t     | LiDAR Return Code:<br>0x00: Success <br>0x01: Fail |
+| broadcast_code | 1             | uint8_t[16] | LiDAR Broadcast Code                               |
 
 ### 0x04 Read LiDAR Extrinsic Parameters 
 
@@ -773,3 +777,21 @@ In ‘return_list’, each return information has the following format:
 |----------------|---------------|-------------|---------------------------------------------|
 | ret_code       | 0             | uint8_t     | LiDAR Return Code: <br>0x00: Success <br>0x01: Fail |
 | broadcast_code | 1             | uint8_t[16] | LiDAR Broadcast Code                        |
+
+### 0x08 Query Hub Slot Power Status
+
+request
+
+| CMD  | Name    | Offset (byte) | Data Type | Description       |
+| ---- | ------- | ------------- | --------- | ----------------- |
+| data | cmd_set | 0             | uint8_t   | Hub Command: 0x02 |
+|      | cmd_id  | 1             | uint8_t   | Command ID: 0x08  |
+
+response
+
+| ACK  | Name             | Offset (byte) | Data Type | Description                                                  |
+| ---- | ---------------- | ------------- | --------- | ------------------------------------------------------------ |
+| data | cmd_set          | 0             | uint8_t   | Hub Command: 0x02                                            |
+|      | cmd_id           | 1             | uint8_t   | Command ID: 0x08                                             |
+|      | ret_code         | 2             | uint8_t   | Return Code: <br>0x00: Success <br>0x01: Fail                |
+|      | slot_power_state | 3             | uint16_t  | Slot Power Status: <br>0x00: Turn Off <br>0x01: Turn On <br>bit0: First Slot <br>bit1: Second Slot <br>... <br>bit8: Ninth Slot |
