@@ -8,12 +8,12 @@
 
 # Install Livox-SDK
 
-- [Install Livox SDK in Linux 32-bit system and Mac](./The-installation-of-Livox-SDK-on-Linux-32-bit-system-and-Mac.md)
+- [Install Livox SDK in Linux 32-bit system and Mac](https://github.com/Livox-SDK/Livox-SDK/wiki/The-installation-of-Livox-SDK-on-Linux-32-bit-system-and-Mac)
 
 # Development Guide
 
-- [Time synchronization of Livox LiDARs](./Timestamp-Synchronization.md)
-- [Livox SDK Communication Protocol](./Livox-SDK-Communication-Protocol.md)
+- [Time synchronization of Livox LiDARs](https://github.com/Livox-SDK/Livox-SDK/wiki/Timestamp-Synchronization)
+- [Livox SDK Communication Protocol](https://github.com/Livox-SDK/Livox-SDK/wiki/Livox-SDK-Communication-Protocol)
 
 # Livox Viewer
 
