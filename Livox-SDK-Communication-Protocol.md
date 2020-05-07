@@ -556,10 +556,11 @@ request
 |      |gw_addr | 11             | uint8_t[4] |IPV4 gateway<br> IP gateway is valid when ‘ip_mode’ is 0x01(Static IP)<br> Example: AA.BB.CC.DD<br> gw_addr[0]: AA<br> gw_addr[1]: BB<br> gw_addr[2]: CC<br> gw_addr[3]: DD<br><br>**Supported devices:** <br>Horizon/06.04.0000+ <br>Tele-15/07.03.0000+ |
 
 IP Address Information:
+
 | Device Type/Firmware version                    | IP Address Information                                       |
 | ----------------------------------------------- | ------------------------------------------------------------ |
 | Livox Hub<br/>Mid-40<br/>                       | IPV4 Address<br/> IP address is valid when ‘ip_mode’ is 0x01(Static IP) <br/>ip_addr[0]: 192<br/> ip_addr[1]: 168<br/> ip_addr[2]: 1<br/> ip_addr[3]: Range is as follows<br/> Last bit of broadcast code:<br/> 1: 11 ~ 80<br/> 2: 81 ~ 150<br/> 3: 151 ~ 220 |
-| Horizon/06.04.0000+ <br>Tele-15/07.03.0000+<br> | IPV4 Address<br/> IP address is valid when ‘ip_mode’ is 0x01(Static IP) <br/>ip_addr[0]: 1~126 && 127~223<br/> ip_addr[1]: 0~255<br/> ip_addr[2]: 0~255<br/> ip_addr[3]: 0~255 |
+| Horizon/06.04.0000+ <br>Tele-15/07.03.0000+ <br> | IPV4 Address<br/> IP address is valid when ‘ip_mode’ is 0x01(Static IP) <br/>ip_addr[0]:1 ~ 126 && 127 ~ 223<br/> ip_addr[1]: 0 ~ 255<br/> ip_addr[2]: 0 ~ 255<br/> ip_addr[3]: 0 ~ 255 |
 
 response
 
@@ -818,7 +819,7 @@ request
 | ---- | ------- | ------------- | --------- | ------------------------------------------------------------ |
 | data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01                                          |
 |      | cmd_id  | 1             | uint8_t   | Command ID: 0x0A                                             |
-|      | year   | 2             | uint8_t   | UTC Year:<br>0 is 2000 year <br>255 is 2555 year |
+|      | year   | 2             | uint8_t   | UTC Year:<br>0 is 2000 year <br>255 is 2255 year |
 |      | month  | 3             | uint8_t   | UTC Month: Range is 1-12 |
 |      | day    | 4             | uint8_t   | UTC Day: Range is 1-31 |
 |      | hour   | 5             | uint8_t   | UTC Hour: Range is 0-23|
