@@ -22,9 +22,9 @@
 
 ## livox_ros_driver application
 
-- [How to use lvx file in ros](https://github.com/Livox-SDK/Livox-SDK/wiki/How-To-Use-Lvx-File-Under-Ros)
-- [Set publish frequency](https://github.com/Livox-SDK/Livox-SDK/wiki/Set-Publish-Frequency)
-- [外参标定与点云显示](https://github.com/Livox-SDK/Livox-SDK/wiki/Calibrate-Extrinsic-And-Display-Under-Ros-Cn)
+- [How to use lvx file in ros](https://github.com/Livox-SDK/Livox-SDK/wiki/How-to-use-lvx-file-under-ros)
+- [Set publish frequency](https://github.com/Livox-SDK/Livox-SDK/wiki/Set-publish-frequency)
+- [外参标定与点云显示](https://github.com/Livox-SDK/Livox-SDK/wiki/Calibrate-extrinsic-and-display-under-ros-cn)
 
 ## Quick Links
 
