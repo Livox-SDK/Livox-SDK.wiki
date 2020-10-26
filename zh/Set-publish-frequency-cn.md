@@ -1,4 +1,4 @@
-**在Ros中设置发布频率**([Set publish frequency](../Set-publish-frequency.md))
+**在Ros中设置发布频率**([Set publish frequency](https://github.com/Livox-SDK/Livox-SDK/wiki/Set-publish-frequency))
 
 
 

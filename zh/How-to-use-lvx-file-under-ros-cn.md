@@ -1,4 +1,4 @@
-**在ROS驱动程序下使用lvx文件的方法**([How to use lvx file in ros](../How-to-use-lvx-file-under-ros.md))
+**在ROS驱动程序下使用lvx文件的方法**([How to use lvx file in ros](https://github.com/Livox-SDK/Livox-SDK/wiki/How-to-use-lvx-file-under-ros))
 
 
 

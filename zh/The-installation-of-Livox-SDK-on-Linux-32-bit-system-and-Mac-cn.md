@@ -1,4 +1,4 @@
-**在32位Linux系统和Mac系统中安装Livox SDK**([The installation of Livox SDK on Linux 32-bit system and Mac](../The-installation-of-Livox-SDK-on-Linux-32-bit-system-and-Mac.md))
+**在32位Linux系统和Mac系统中安装Livox SDK**([The installation of Livox SDK on Linux 32-bit system and Mac](https://github.com/Livox-SDK/Livox-SDK/wiki/The-installation-of-Livox-SDK-on-Linux-32-bit-system-and-Mac))
 
 
 
