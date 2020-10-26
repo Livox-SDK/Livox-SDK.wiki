@@ -13,7 +13,7 @@
 
 ## Development Guide
 
-- [Time synchronization of Livox LiDARs](https://github.com/Livox-SDK/Livox-SDK/wiki/Timestamp-Synchronization)
+- [Livox Device Time Synchronization Manual](https://github.com/Livox-SDK/Livox-SDK/wiki/livox-device-time-synchronization-manual)
 - [Livox SDK Communication Protocol](https://github.com/Livox-SDK/Livox-SDK/wiki/Livox-SDK-Communication-Protocol)
 
 ## Livox Viewer
