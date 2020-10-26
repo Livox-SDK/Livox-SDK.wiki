@@ -1,4 +1,4 @@
-**Set publish frequency**([在ROS驱动程序中设置发布频率](https://github.com/Livox-SDK/Livox-SDK/wiki/zh/Set-publish-frequency-cn))
+**Set publish frequency**([在ROS驱动程序中设置发布频率](https://github.com/Livox-SDK/Livox-SDK/wiki/Set-publish-frequency-cn))
 
 
 
