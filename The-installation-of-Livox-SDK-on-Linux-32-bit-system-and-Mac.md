@@ -1,3 +1,11 @@
+**The installation of Livox SDK on Linux 32-bit system and Mac**([在32位Linux系统和Mac系统中安装Livox SDK](./zh/在32位Linux系统和Mac系统中安装Livox SDK.md))
+
+
+
+[TOC]
+
+
+
 # 1 Livox SDK API
 
 Livox SDK API provides a set of C style functions which can be conveniently integrated in C/C++ programs. Please refer to the [Livox SDK API Reference](https://livox-sdk.github.io/Livox-SDK/) for further information.
