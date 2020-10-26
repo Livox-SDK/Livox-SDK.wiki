@@ -1,6 +1,6 @@
 
 
-**Livox设备时间同步**([livox device time synchronization manual](./livox device time synchronization manual.md))
+**Livox设备时间同步**([livox device time synchronization manual](https://github.com/Livox-SDK/Livox-SDK/wiki/livox-device-time-synchronization-manual))
 
 
 
