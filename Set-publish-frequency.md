@@ -1,11 +1,5 @@
 **Set publish frequency**([在ROS驱动程序中设置发布频率](https://github.com/Livox-SDK/Livox-SDK/wiki/Set-publish-frequency-cn))
 
-
-
-[TOC]
-
-
-
 # 1. Git clone livox_ros_driver
 
 `git clone https://github.com/Livox-SDK/livox_ros_driver.git ws_livox/src`

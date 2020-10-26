@@ -1,11 +1,5 @@
 **How to use lvx file in ros**([在ROS驱动程序下使用lvx文件的方法](https://github.com/Livox-SDK/Livox-SDK/wiki/How-to-use-lvx-file-under-ros-cn))
 
-
-
-[TOC]
-
-
-
 lvx is a point cloud storage format customized by livox; if you want to use lvx file in ros, you need to convert it to rosbag file.
 
 # 1. Save lvx data file
