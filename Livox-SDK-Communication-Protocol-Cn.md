@@ -1,4 +1,4 @@
-**览沃SDK通信协议**([Livox SDK Comunication Protocol](./Livox-SDK-Communication-Protocol.md))
+**览沃SDK通信协议**([Livox SDK Comunication Protocol](https://github.com/Livox-SDK/Livox-SDK/wiki/Livox-SDK-Communication-Protocol))
 
 | **文件发布历史** |        |                                          |
 | ---------- | ------ | ---------------------------------------- |
