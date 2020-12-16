@@ -239,7 +239,7 @@ $GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A
 
 **时间戳 4**
 
-PPS 同步源使用RS485电平信号. 时序图如下. PPS的上升沿将会把时间戳复位为0，所以点云数据的时间戳表明了电云采样和PPS上升沿的间隔。在IMU数据包中，由于补偿延迟，时间偏移可能为负。
+PPS 同步源使用RS485电平信号. 时序图如下. PPS的上升沿将会把时间戳复位为0，所以点云数据的时间戳表明了点云采样和PPS上升沿的间隔。在IMU数据包中，由于补偿延迟，时间偏移可能为负。
 ![RS485_sequence_digram](images/RS485_sequence_digram.png)
 
 ## 3.3 点云/IMU数据
@@ -468,7 +468,7 @@ Hub状态码由32bits组成，相应的bit含义如下:
 | data | cmd_set        | 0          | uint8_t     | 通用命令: 0x00                                               |
 |      | cmd_id         | 1          | uint8_t     | 指令ID: 0x00                                                 |
 |      | broadcast_code | 2          | uint8_t[16] | 设备广播码，以'\0'结束的字符串 <br>每个设备的广播码特有.     |
-|      | dev_type       | 18         | uint8_t     | 设备类型:<br> 0: Livox Hub <br>1: Mid-40 <br>2: Tele-15 <br>3: Horizon<br>6: Mid-70<br>7: Avia |
+|      | dev_type       | 18         | uint8_t     | 设备类型:<br> 0: Livox Hub <br>1: Mid-40 <br>2: Tele-15 <br>3: Horizon<br>6: Mid-70<br>7:Avia |
 |      | reserved       | 19         | uint16_t    | 保留                                                         |
 
 ### 0x01 网络握手确认指令
@@ -870,11 +870,11 @@ IP地址信息:
 
 请求
 
-| CMD  | 名称      | 偏移(字节) | 数据类型    | 描述                                       |
-| ---- | ------- | ------ | ------- | ---------------------------------------- |
-| data | cmd_set | 0      | uint8_t | 雷达指令: 0x01                               |
-|      | cmd_id  | 1      | uint8_t | 指令ID: 0x06                               |
-|      | mode    | 2      | uint8_t | 回波模式:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return <br>0x03: Triple Return |
+| CMD  | 名称    | 偏移(字节) | 数据类型 | 描述                                                         |
+| ---- | ------- | ---------- | -------- | ------------------------------------------------------------ |
+| data | cmd_set | 0          | uint8_t  | 雷达指令: 0x01                                               |
+|      | cmd_id  | 1          | uint8_t  | 指令ID: 0x06                                                 |
+|      | mode    | 2          | uint8_t  | 回波模式:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return<br>0x03: Triple Return |
 
 应答
 
@@ -896,12 +896,12 @@ IP地址信息:
 
 应答
 
-| ACK  | 名称       | 偏移(字节) | 数据类型    | 描述                                       |
-| ---- | -------- | ------ | ------- | ---------------------------------------- |
-| data | cmd_set  | 0      | uint8_t | 雷达指令: 0x01                               |
-|      | cmd_id   | 1      | uint8_t | 指令ID: 0x07                               |
-|      | ret_code | 2      | uint8_t | 返回码: <br>0x00: 成功 <br>0x01: 失败           |
-|      | mode     | 3      | uint8_t | 回波模式:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return |
+| ACK  | 名称     | 偏移(字节) | 数据类型 | 描述                                                         |
+| ---- | -------- | ---------- | -------- | ------------------------------------------------------------ |
+| data | cmd_set  | 0          | uint8_t  | 雷达指令: 0x01                                               |
+|      | cmd_id   | 1          | uint8_t  | 指令ID: 0x07                                                 |
+|      | ret_code | 2          | uint8_t  | 返回码: <br>0x00: 成功 <br>0x01: 失败                        |
+|      | mode     | 3          | uint8_t  | 回波模式:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return<br>0x03: Triple Return |
 
 ### 0x08 设置IMU数据推送频率
 **支持设备:** <br>Horizon/06.04.0000+ <br>Tele-15/07.03.0000+<br>Avia/11.06.0000+<br>

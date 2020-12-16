@@ -472,7 +472,7 @@ message
 | data | cmd_set        | 0             | uint8_t     | General Command: 0x00                                        |
 |      | cmd_id         | 1             | uint8_t     | Command ID: 0x00                                             |
 |      | broadcast_code | 2             | uint8_t[16] | Device Broadcast Code, C-Style string end with '\\0' <br>The Broadcast Code of Each Device is UNIQUE. |
-|      | dev_type       | 18            | uint8_t     | Device Type:<br> 0: Livox Hub <br>1: Mid-40 <br>2: Tele-15 <br>3: Horizon<br>6: Mid-70<br>7: Avia<br> |
+|      | dev_type       | 18            | uint8_t     | Device Type:<br> 0: Livox Hub <br>1: Mid-40 <br>2: Tele-15 <br>3: Horizon<br>6: Mid-70<br>7:Avia<br> |
 |      | reserved       | 19            | uint16_t    | Reserved                                                     |
 
 ### 0x01 Handshake
@@ -875,11 +875,11 @@ response
 
 request
 
-| CMD  | Name    | Offset (byte) | Data Type | Description                              |
-| ---- | ------- | ------------- | --------- | ---------------------------------------- |
-| data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01                      |
-|      | cmd_id  | 1             | uint8_t   | Command ID: 0x06                         |
-|      | mode    | 2             | uint8_t   | Return Mode:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return <br>0x03: Triple Return|
+| CMD  | Name    | Offset (byte) | Data Type | Description                                                  |
+| ---- | ------- | ------------- | --------- | ------------------------------------------------------------ |
+| data | cmd_set | 0             | uint8_t   | LiDAR Command: 0x01                                          |
+|      | cmd_id  | 1             | uint8_t   | Command ID: 0x06                                             |
+|      | mode    | 2             | uint8_t   | Return Mode:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return<br>0x03: Triple Return |
 
 response
 
@@ -901,12 +901,12 @@ request
 
 response
 
-| ACK  | Name     | Offset (byte) | Data Type | Description                              |
-| ---- | -------- | ------------- | --------- | ---------------------------------------- |
-| data | cmd_set  | 0             | uint8_t   | LiDAR Command: 0x01                      |
-|      | cmd_id   | 1             | uint8_t   | Command ID: 0x07                         |
-|      | ret_code | 2             | uint8_t   | Return Code: <br>0x00: Success <br>0x01: Fail |
-|      | mode     | 3             | uint8_t   | Return Mode:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return |
+| ACK  | Name     | Offset (byte) | Data Type | Description                                                  |
+| ---- | -------- | ------------- | --------- | ------------------------------------------------------------ |
+| data | cmd_set  | 0             | uint8_t   | LiDAR Command: 0x01                                          |
+|      | cmd_id   | 1             | uint8_t   | Command ID: 0x07                                             |
+|      | ret_code | 2             | uint8_t   | Return Code: <br>0x00: Success <br>0x01: Fail                |
+|      | mode     | 3             | uint8_t   | Return Mode:<br>0x00: Single Return First <br>0x01: Single Return Strongest <br>0x02: Dual Return<br>0x03: Triple Return |
 
 ### 0x08 Set IMU Data Push Frequency {#imu_freq}
 **Supported devices:** <br>Horizon/06.04.0000+ <br>Tele-15/07.03.0000+<br>Avia/11.06.0000+<br>
